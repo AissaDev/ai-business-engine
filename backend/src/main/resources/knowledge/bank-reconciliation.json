@@ -1,0 +1,75 @@
+{
+  "capability": "build_bank_reconciliation",
+  "version": "1.0.0",
+  "domain": "finance",
+  "purpose": "Rapprocher chaque mouvement bancaire avec au plus une écriture comptable en appliquant un algorithme métier explicite et traçable.",
+  "algorithm": [
+    "Charger les mouvements bancaires et les écritures comptables du périmètre demandé.",
+    "Comparer d'abord les identifiants ou références explicitement compatibles.",
+    "Puis comparer le montant exact et la compatibilité des libellés ou références.",
+    "Puis autoriser une tolérance de date maximale de 3 jours lorsque le montant et le contexte métier sont compatibles.",
+    "Pour chaque mouvement bancaire, constituer les candidats admissibles avant de prendre une décision.",
+    "Si un seul candidat présente une preuve suffisamment forte, classer MATCHED.",
+    "Si plusieurs candidats sont plausibles ou si une information clé manque, classer REVIEW.",
+    "S'il n'existe aucun candidat acceptable, classer UNMATCHED.",
+    "Une écriture comptable déjà affectée à un mouvement bancaire ne peut plus être sélectionnée.",
+    "Produire une décision et une justification pour chaque mouvement bancaire."
+  ],
+  "matchingPriority": [
+    "Référence ou identifiant explicite compatible.",
+    "Montant exact + libellé ou référence compatible.",
+    "Montant exact + date dans la tolérance.",
+    "Compatibilité sémantique du libellé + montant + date.",
+    "Ne jamais utiliser uniquement le montant lorsque plusieurs candidats ont le même montant."
+  ],
+  "rules": [
+    "La devise doit être compatible.",
+    "Les montants doivent respecter le signe économique de l'opération : entrée positive, sortie négative.",
+    "La tolérance de date est de 3 jours calendaires maximum.",
+    "Une écriture comptable ne peut être rapprochée qu'une seule fois dans une exécution.",
+    "Chaque mouvement bancaire doit recevoir exactement un statut : MATCHED, REVIEW ou UNMATCHED.",
+    "MATCHED est réservé à une correspondance unique et suffisamment étayée."
+  ],
+  "constraints": [
+    "Ne jamais inventer un identifiant comptable.",
+    "Ne jamais modifier les montants ou dates d'entrée.",
+    "Ne jamais créer une correspondance uniquement parce que deux montants sont identiques si plusieurs candidats existent.",
+    "Conserver les identifiants source dans la réponse.",
+    "La confiance doit être comprise entre 0 et 1."
+  ],
+  "examples": [
+    {
+      "name": "Correspondance exacte",
+      "input": "Banque: BNK-1001, 12500 EUR, libellé ACME FACT 2026-09. Comptabilité: ACC-9001, 12500 EUR, libellé Facture ACME 2026-09.",
+      "expectedDecision": "MATCHED",
+      "rationale": "Même montant, même contexte métier et référence de facture compatible."
+    },
+    {
+      "name": "Tolérance de date",
+      "input": "Banque: paiement DELTA 1500 EUR le 2026-09-28. Comptabilité: dossier DELTA 1500 EUR le 2026-09-30.",
+      "expectedDecision": "MATCHED",
+      "rationale": "Montant exact, contexte compatible et écart de date inférieur ou égal à 3 jours."
+    },
+    {
+      "name": "Montant ambigu",
+      "input": "Banque: virement 2200 EUR. Deux écritures comptables candidates de 2200 EUR à la même date sans référence discriminante.",
+      "expectedDecision": "REVIEW",
+      "rationale": "Le montant seul ne permet pas de choisir un candidat unique."
+    },
+    {
+      "name": "Aucune correspondance",
+      "input": "Banque: débit 37.20 EUR sans candidat compatible dans le périmètre.",
+      "expectedDecision": "UNMATCHED",
+      "rationale": "Aucune preuve suffisante de correspondance."
+    }
+  ],
+  "expertGuidance": [
+    "L'algorithme et les règles représentent la politique métier de cette capacité ; le modèle ne doit pas inventer une politique alternative.",
+    "En cas d'incertitude, préférer REVIEW à une fausse correspondance automatique.",
+    "Les résultats de l'IA doivent être vérifiés par des invariants techniques avant d'être utilisés par l'application."
+  ],
+  "exceptions": [
+    "Si plusieurs candidats présentent le même niveau de preuve sans identifiant discriminant, classer REVIEW plutôt que choisir arbitrairement.",
+    "Si une référence existe mais entre en conflit avec le montant ou la devise, la référence seule ne suffit pas pour classer MATCHED."
+  ]
+}

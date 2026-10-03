@@ -1,0 +1,87 @@
+name: AI Evaluation
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '30 2 * * *'
+  pull_request:
+    paths:
+      - 'backend/src/main/java/com/aibusinessengine/ai/**'
+      - 'backend/src/main/java/com/aibusinessengine/evaluation/**'
+      - 'backend/src/main/java/com/aibusinessengine/knowledge/**'
+      - 'backend/src/main/resources/knowledge/**'
+      - 'backend/src/main/resources/evaluation/**'
+      - 'backend/pom.xml'
+      - '.github/workflows/ai-evaluation.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ai-evaluation-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  OLLAMA_MODEL: qwen3:8b
+  APP_AI_ENABLED: 'true'
+
+jobs:
+  ai-evaluation:
+    name: ai-evaluation
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+
+      - name: Set up Ollama
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsSL https://ollama.com/install.sh | sh
+          ollama serve > /tmp/ollama.log 2>&1 &
+          for i in {1..30}; do
+            if curl -fsS http://127.0.0.1:11434/api/tags >/dev/null; then break; fi
+            sleep 2
+          done
+          curl -fsS http://127.0.0.1:11434/api/tags >/dev/null
+          ollama pull "$OLLAMA_MODEL"
+
+      - name: Build backend
+        working-directory: backend
+        run: mvn -B -ntp -DskipTests package
+
+      - name: Start backend
+        working-directory: backend
+        shell: bash
+        run: |
+          set -euo pipefail
+          nohup java -jar target/*.jar > /tmp/ai-business-engine.log 2>&1 &
+          for i in {1..60}; do
+            if curl -fsS http://127.0.0.1:8080/actuator/health >/dev/null; then exit 0; fi
+            sleep 2
+          done
+          cat /tmp/ai-business-engine.log
+          exit 1
+
+      - name: Run golden evaluation gate
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 scripts/ci/assert-ai-evaluation.py \
+            --url http://127.0.0.1:8080/api/v1/evaluations/run?dataset=bank-reconciliation-v1 \
+            --min-score 0.95
+
+      - name: Upload AI evaluation logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ai-evaluation-logs
+          path: /tmp/ai-business-engine.log
+          if-no-files-found: ignore

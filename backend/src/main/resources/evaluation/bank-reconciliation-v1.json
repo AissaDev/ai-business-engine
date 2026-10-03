@@ -1,0 +1,15 @@
+{
+  "datasetKey": "bank-reconciliation-v1",
+  "capability": "build_bank_reconciliation",
+  "description": "Golden dataset for regression testing of the AI bank reconciliation capability against the demo business knowledge.",
+  "cases": [
+    { "caseId": "EXACT_ACME", "bankExternalId": "BNK-1001", "expectedStatus": "MATCHED", "expectedAccountingReference": "ACC-9001" },
+    { "caseId": "EXACT_FEES", "bankExternalId": "BNK-1002", "expectedStatus": "MATCHED", "expectedAccountingReference": "ACC-9002" },
+    { "caseId": "EXACT_BETA", "bankExternalId": "BNK-1003", "expectedStatus": "MATCHED", "expectedAccountingReference": "ACC-9003" },
+    { "caseId": "EXACT_OMEGA", "bankExternalId": "BNK-1004", "expectedStatus": "MATCHED", "expectedAccountingReference": "ACC-9004" },
+    { "caseId": "EXACT_CHEQUE", "bankExternalId": "BNK-1005", "expectedStatus": "MATCHED", "expectedAccountingReference": "ACC-9005" },
+    { "caseId": "DATE_TOLERANCE_DELTA", "bankExternalId": "BNK-1006", "expectedStatus": "MATCHED", "expectedAccountingReference": "ACC-9007" },
+    { "caseId": "AMBIGUOUS_2200", "bankExternalId": "BNK-1007", "expectedStatus": "REVIEW", "expectedAccountingReference": null },
+    { "caseId": "UNMATCHED_UNKNOWN", "bankExternalId": "BNK-1008", "expectedStatus": "UNMATCHED", "expectedAccountingReference": null }
+  ]
+}

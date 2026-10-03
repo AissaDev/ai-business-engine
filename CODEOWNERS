@@ -1,0 +1,6 @@
+# Replace these placeholders with real GitHub users/teams before enforcing code-owner reviews.
+# Example:
+# * @your-org/ai-business-engine-owners
+# /backend/src/main/java/com/aibusinessengine/knowledge/ @your-org/knowledge-owners
+# /backend/src/main/java/com/aibusinessengine/safeexecution/ @your-org/security-owners
+# /evaluation/ @your-org/ai-reliability-owners

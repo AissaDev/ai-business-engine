@@ -1,0 +1,43 @@
+spring:
+  application:
+    name: ai-business-engine-backend
+  datasource:
+    url: jdbc:h2:mem:aibusinessengine;MODE=PostgreSQL;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    open-in-view: false
+  ai:
+    model:
+      embedding: none
+    ollama:
+      base-url: ${OLLAMA_BASE_URL:http://localhost:11434}
+      chat:
+        options:
+          model: ${OLLAMA_MODEL:qwen3:8b}
+          temperature: 0.0
+          top-p: 0.8
+          num-predict: 2048
+  web:
+    resources:
+      cache:
+        period: 0
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+
+server:
+  port: 8080
+
+app:
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173}
+  ai:
+    enabled: ${APP_AI_ENABLED:true}
+    knowledge-file: classpath:knowledge/bank-reconciliation.json
