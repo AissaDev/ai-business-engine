@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="LICENSE"><img alt="License: AGPL-3.0-only" src="https://img.shields.io/badge/License-AGPL--3.0--only-blue.svg"></a>
+  <a href="LICENSE"><img alt="License: GPL-3.0-only" src="https://img.shields.io/badge/License-GPL--3.0--only-blue.svg"></a>
   <img alt="Status: experimental" src="https://img.shields.io/badge/status-experimental-orange.svg">
   <img alt="Java" src="https://img.shields.io/badge/Java-21%2B-orange">
   <img alt="React" src="https://img.shields.io/badge/React-TypeScript-61DAFB">
@@ -154,6 +154,6 @@ The next steps are to strengthen the generic capability lifecycle, expand golden
 
 ## License
 
-This project is licensed under the **GNU Affero General Public License v3.0 only (AGPL-3.0-only)**. See [LICENSE](LICENSE).
+This project is licensed under the **GNU General Public License v3.0 only (GPL-3.0-only)**. See [LICENSE](LICENSE).
 
-The AGPL permits commercial use but imposes conditions on conveying modified versions and on users interacting with modified versions over a network. Review the license text before incorporating or deploying this software.
+GPL-3.0 allows commercial use, modification and distribution subject to its copyleft conditions. In particular, distributions of the program or derivative works must provide corresponding source under GPL-3.0. Unlike AGPL-3.0, GPL-3.0 does not add a network-interaction source-offer requirement solely because users interact with a modified version over a network.
