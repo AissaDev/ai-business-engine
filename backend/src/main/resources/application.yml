@@ -39,6 +39,9 @@ app:
   safe-execution:
     # Write operations stay disabled until authenticated server-side authorization is implemented.
     writes-enabled: ${SAFE_EXECUTION_WRITES_ENABLED:false}
+  knowledge:
+    # Knowledge intake, review, publish and graph mutation require trusted server-side authorization.
+    writes-enabled: ${KNOWLEDGE_WRITES_ENABLED:false}
   cors:
     allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173}
   ai:
