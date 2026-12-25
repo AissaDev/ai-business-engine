@@ -11,6 +11,7 @@ on:
       - 'backend/src/main/java/com/aibusinessengine/knowledge/**'
       - 'backend/src/main/resources/knowledge/**'
       - 'backend/src/main/resources/evaluation/**'
+      - 'backend/src/main/resources/application.yml'
       - 'backend/pom.xml'
       - '.github/workflows/ai-evaluation.yml'
 
@@ -23,6 +24,7 @@ concurrency:
 
 env:
   OLLAMA_MODEL: qwen3:8b
+  OLLAMA_THINK: 'false'
   APP_AI_ENABLED: 'true'
 
 jobs:
