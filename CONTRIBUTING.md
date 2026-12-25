@@ -108,7 +108,7 @@ Before opening a pull request:
 - Keep the change focused and explain its motivation, design and trade-offs.
 - Add or update tests, golden evaluation cases and documentation where relevant.
 - Never include secrets, production data, private customer information or proprietary material.
-- Confirm that code and assets you contribute may legally be distributed under this repository's AGPL-3.0-only license.
+- Confirm that code and assets you contribute may legally be distributed under this repository's GPL-3.0-only license.
 - Identify third-party code, datasets, models and assets, including their licenses and attribution requirements.
 
 ## Pull request checklist
