@@ -1,12 +1,16 @@
 # AI Business Engine
 
 <p align="center">
+  <img src="docs/images/ai-business-engine-banner.svg" alt="AI Business Engine — business knowledge, AI runtime, safe execution and evaluation" width="100%" />
+</p>
+
+<p align="center">
   <strong>An open-source, AI-native runtime for business execution.</strong><br/>
   Turn versioned business knowledge into structured, evaluated and controlled AI execution.
 </p>
 
 <p align="center">
-  <a href="LICENSE"><img alt="License: AGPL-3.0" src="https://img.shields.io/badge/License-AGPL--3.0-blue.svg"></a>
+  <a href="LICENSE"><img alt="License: AGPL-3.0-only" src="https://img.shields.io/badge/License-AGPL--3.0--only-blue.svg"></a>
   <img alt="Status: experimental" src="https://img.shields.io/badge/status-experimental-orange.svg">
   <img alt="Java" src="https://img.shields.io/badge/Java-21%2B-orange">
   <img alt="React" src="https://img.shields.io/badge/React-TypeScript-61DAFB">
