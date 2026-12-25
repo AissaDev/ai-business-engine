@@ -67,7 +67,7 @@ The repository currently contains an initial bank-reconciliation use case and th
 
 The current evaluation adapter targets `build_bank_reconciliation` and the `bank-reconciliation-v1` dataset. Other capabilities require their own validated knowledge and evaluation coverage.
 
-**Security boundary:** safe-execution write, approval and rejection operations are disabled by default (`SAFE_EXECUTION_WRITES_ENABLED=false`). Do not enable this flag in a deployed environment until a trusted server-side identity provider, role mapping and authorization integration have been implemented and reviewed. Roles supplied by an HTTP client are not trusted credentials.
+**Security boundary:** safe-execution write, approval and rejection operations are disabled by default (`SAFE_EXECUTION_WRITES_ENABLED=false`). Knowledge intake, review, publication and graph mutations are also disabled by default (`KNOWLEDGE_WRITES_ENABLED=false`). Do not enable either flag in a deployed environment until a trusted server-side identity provider, role mapping and authorization integration have been implemented and reviewed. Roles or actor names supplied by an HTTP client are not trusted credentials.
 
 ## Technology
 
