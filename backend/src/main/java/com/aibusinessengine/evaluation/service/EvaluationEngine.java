@@ -40,6 +40,12 @@ public class EvaluationEngine {
 
         try {
             var report = adapterRegistry.adapterForDataset(datasetKey).run(datasetKey);
+            final String reportJson;
+            try {
+                reportJson = objectMapper.writeValueAsString(report);
+            } catch (com.fasterxml.jackson.core.JsonProcessingException serializationError) {
+                throw new IllegalStateException("Unable to serialize evaluation report", serializationError);
+            }
             savedRun.finish(
                     report.passedCases() == report.totalCases() ? "PASSED" : "FAILED",
                     report.passedCases(),
@@ -48,7 +54,7 @@ public class EvaluationEngine {
                     report.statusAccuracy(),
                     report.matchAccuracy(),
                     report.meanConfidenceOnCorrect(),
-                    objectMapper.writeValueAsString(report));
+                    reportJson);
             // Persist AI provenance discovered by the capability adapter after execution.
             savedRun.setKnowledgeVersion(report.knowledgeVersion());
             savedRun.setModel(report.model());
