@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="520" viewBox="0 0 1600 520" role="img" aria-labelledby="title desc">
+<title id="title">AI Business Engine</title>
+<desc id="desc">Illustration of business knowledge flowing through an AI runtime with governance, evaluation and controlled execution.</desc>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#071527"/><stop offset="1" stop-color="#102f4a"/></linearGradient>
+  <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#38d6c5"/><stop offset="1" stop-color="#6b8cff"/></linearGradient>
+  <filter id="glow"><feGaussianBlur stdDeviation="10" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<rect width="1600" height="520" rx="28" fill="url(#bg)"/>
+<circle cx="1330" cy="65" r="220" fill="#287c91" opacity=".12"/>
+<circle cx="145" cy="465" r="260" fill="#3386a5" opacity=".08"/>
+<g opacity=".18" stroke="#7ab5c8" fill="none"><path d="M0 390H1600M0 430H1600M0 470H1600M1250 0V520M1300 0V520M1350 0V520M1400 0V520M1450 0V520M1500 0V520"/></g>
+<text x="92" y="115" fill="#8ce8dc" font-family="Inter,Segoe UI,Arial" font-size="21" font-weight="700" letter-spacing="5">AI-NATIVE BUSINESS SOFTWARE</text>
+<text x="88" y="205" fill="#ffffff" font-family="Inter,Segoe UI,Arial" font-size="66" font-weight="750">AI Business Engine</text>
+<text x="94" y="255" fill="#c4d6e5" font-family="Inter,Segoe UI,Arial" font-size="25">Turn business knowledge into controlled,</text>
+<text x="94" y="291" fill="#c4d6e5" font-family="Inter,Segoe UI,Arial" font-size="25">traceable and evaluated AI execution.</text>
+<g transform="translate(95 345)">
+  <rect width="185" height="54" rx="27" fill="#163a50" stroke="#397b8a"/>
+  <text x="92" y="34" text-anchor="middle" fill="#d9fff9" font-family="Inter,Arial" font-size="17" font-weight="700">VERSIONED KNOWLEDGE</text>
+  <rect x="205" width="170" height="54" rx="27" fill="#163a50" stroke="#397b8a"/>
+  <text x="290" y="34" text-anchor="middle" fill="#d9fff9" font-family="Inter,Arial" font-size="17" font-weight="700">SAFE EXECUTION</text>
+  <rect x="395" width="152" height="54" rx="27" fill="#163a50" stroke="#397b8a"/>
+  <text x="471" y="34" text-anchor="middle" fill="#d9fff9" font-family="Inter,Arial" font-size="17" font-weight="700">EVALUATION</text>
+</g>
+<g transform="translate(815 90)">
+  <path d="M75 178H170M305 178H400M230 95V135M230 221V268" stroke="url(#accent)" stroke-width="5" stroke-linecap="round" fill="none" filter="url(#glow)"/>
+  <path d="M161 169l12 9-12 9M391 169l12 9-12 9M221 126l9 12 9-12M221 259l9 12 9-12" stroke="#5fe0d0" stroke-width="4" fill="none"/>
+  <rect x="0" y="136" width="150" height="85" rx="18" fill="#153c54" stroke="#4aa5a5" stroke-width="2"/>
+  <text x="75" y="171" text-anchor="middle" fill="#8ce8dc" font-family="Inter,Arial" font-size="16" font-weight="700">BUSINESS</text><text x="75" y="194" text-anchor="middle" fill="#fff" font-family="Inter,Arial" font-size="18">Knowledge</text>
+  <rect x="170" y="95" width="135" height="166" rx="24" fill="#163e5a" stroke="#67d5c8" stroke-width="3" filter="url(#glow)"/>
+  <circle cx="237" cy="146" r="25" fill="none" stroke="#8ce8dc" stroke-width="4"/>
+  <path d="M225 146h24M237 134v24M220 186h34M220 204h34" stroke="#8ce8dc" stroke-width="4" stroke-linecap="round"/>
+  <text x="237" y="238" text-anchor="middle" fill="#fff" font-family="Inter,Arial" font-size="17" font-weight="700">AI RUNTIME</text>
+  <rect x="420" y="136" width="150" height="85" rx="18" fill="#153c54" stroke="#718fe8" stroke-width="2"/>
+  <text x="495" y="171" text-anchor="middle" fill="#a9bbff" font-family="Inter,Arial" font-size="16" font-weight="700">CONTROLLED</text><text x="495" y="194" text-anchor="middle" fill="#fff" font-family="Inter,Arial" font-size="18">Actions</text>
+  <rect x="162" y="0" width="150" height="60" rx="16" fill="#17344d" stroke="#718fe8" stroke-width="2"/>
+  <text x="237" y="37" text-anchor="middle" fill="#dce4ff" font-family="Inter,Arial" font-size="18" font-weight="700">LOCAL LLM</text>
+  <rect x="162" y="286" width="150" height="60" rx="16" fill="#17344d" stroke="#4aa5a5" stroke-width="2"/>
+  <text x="237" y="323" text-anchor="middle" fill="#d9fff9" font-family="Inter,Arial" font-size="18" font-weight="700">GOLDEN TESTS</text>
+</g>
+<text x="1500" y="485" text-anchor="end" fill="#83a6bb" font-family="Inter,Arial" font-size="15">OPEN SOURCE • AGPL-3.0-ONLY</text>
+</svg>
