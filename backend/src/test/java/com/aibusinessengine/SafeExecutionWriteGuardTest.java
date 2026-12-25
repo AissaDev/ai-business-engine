@@ -1,6 +1,6 @@
 package com.aibusinessengine;
 
-import com.aibusinessengine.ai.BusinessCapabilityGateway;
+import com.aibusinessengine.capability.BusinessCapabilityGateway;
 import com.aibusinessengine.knowledge.repository.BusinessKnowledgeVersionRepository;
 import com.aibusinessengine.safeexecution.*;
 import com.fasterxml.jackson.databind.ObjectMapper;
