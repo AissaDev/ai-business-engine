@@ -47,7 +47,7 @@ flowchart TB
 - **RAG is an access mechanism, not the source of truth:** published knowledge remains the authoritative source.
 - **Tools are technical boundaries:** they expose controlled capabilities and external state; they should not hide the business algorithm in another oversized procedural service.
 - **Execution must be measurable:** golden datasets and evaluation reports help detect regressions.
-- **Mutations must be controlled:** risk classification, permissions, approvals, idempotency, transactions and audit belong in the safe-execution path.
+- **Mutations must be controlled:** risk classification, permissions, approvals, idempotency, transactions and audit belong in the safe-execution path. Write operations are disabled by default because the current prototype does not yet derive roles from a trusted authenticated identity provider.
 - **Local-first experimentation:** the current integration uses a local LLM through Ollama.
 
 ## Current implementation
@@ -66,6 +66,8 @@ The repository currently contains an initial bank-reconciliation use case and th
 | Generic Evaluation Runtime | Reuse evaluation orchestration through capability adapters |
 
 The current evaluation adapter targets `build_bank_reconciliation` and the `bank-reconciliation-v1` dataset. Other capabilities require their own validated knowledge and evaluation coverage.
+
+**Security boundary:** safe-execution write, approval and rejection operations are disabled by default (`SAFE_EXECUTION_WRITES_ENABLED=false`). Do not enable this flag in a deployed environment until a trusted server-side identity provider, role mapping and authorization integration have been implemented and reviewed. Roles supplied by an HTTP client are not trusted credentials.
 
 ## Technology
 
