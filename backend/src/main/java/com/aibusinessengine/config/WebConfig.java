@@ -36,6 +36,12 @@ public class WebConfig implements WebMvcConfigurer {
             }
 
             @Override
+            public org.springframework.ai.embedding.EmbeddingResponse call(
+                    org.springframework.ai.embedding.EmbeddingRequest request) {
+                throw new UnsupportedOperationException("Embeddings require the rag profile");
+            }
+
+            @Override
             public int dimensions() {
                 return 0;
             }
