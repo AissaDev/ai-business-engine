@@ -4,6 +4,7 @@ import com.aibusinessengine.capability.BusinessCapabilityGateway;
 import com.aibusinessengine.knowledge.domain.KnowledgeLifecycleStatus;
 import com.aibusinessengine.knowledge.repository.BusinessKnowledgeVersionRepository;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -22,6 +23,7 @@ public class SafeExecutionService {
     private final SafeExecutionPlanRepository planRepository;
     private final SafeExecutionAuditRepository auditRepository;
     private final ObjectMapper objectMapper;
+    private final boolean writesEnabled;
 
     public SafeExecutionService(BusinessCapabilityGateway gateway,
                                 BusinessKnowledgeVersionRepository knowledgeRepository,
@@ -29,7 +31,8 @@ public class SafeExecutionService {
                                 SafeExecutionPolicyService policy,
                                 SafeExecutionPlanRepository planRepository,
                                 SafeExecutionAuditRepository auditRepository,
-                                ObjectMapper objectMapper) {
+                                ObjectMapper objectMapper,
+                                @Value("${app.safe-execution.writes-enabled:false}") boolean writesEnabled) {
         this.gateway = gateway;
         this.knowledgeRepository = knowledgeRepository;
         this.mutationRegistry = mutationRegistry;
@@ -37,10 +40,14 @@ public class SafeExecutionService {
         this.planRepository = planRepository;
         this.auditRepository = auditRepository;
         this.objectMapper = objectMapper;
+        this.writesEnabled = writesEnabled;
     }
 
     @Transactional
     public SafeExecutionPlanResponse plan(SafeExecutionRequest request) {
+        if (request.writeRequested()) {
+            requireWritesEnabled();
+        }
         var existing = planRepository.findByIdempotencyKey(request.idempotencyKey());
         if (existing.isPresent()) {
             return response(existing.get());
@@ -112,6 +119,7 @@ public class SafeExecutionService {
 
     @Transactional
     public SafeExecutionPlanResponse approve(long id, String actor, List<String> roles) {
+        requireWritesEnabled();
         var plan = require(id);
         if (!plan.isRequiresApproval()) {
             throw new IllegalStateException("This execution does not require approval");
@@ -128,6 +136,7 @@ public class SafeExecutionService {
 
     @Transactional
     public SafeExecutionPlanResponse reject(long id, String actor, String reason, List<String> roles) {
+        requireWritesEnabled();
         var plan = require(id);
         policy.authorizeApproval(plan, actor, roles);
         if (plan.getStatus() != SafeExecutionStatus.PENDING_APPROVAL) {
@@ -141,6 +150,7 @@ public class SafeExecutionService {
 
     @Transactional
     public SafeExecutionPlanResponse execute(long id, String actor, List<String> roles) {
+        requireWritesEnabled();
         var plan = require(id);
         policy.authorizeExecution(plan, roles);
 
@@ -202,6 +212,12 @@ public class SafeExecutionService {
                 .toList();
     }
 
+
+    private void requireWritesEnabled() {
+        if (!writesEnabled) {
+            throw new IllegalStateException("Safe execution writes are disabled. An authenticated server-side authorization provider is required before enabling them.");
+        }
+    }
 
     private void ensureKnowledgeFresh(SafeExecutionPlanEntity plan) {
         var currentKnowledge = knowledgeRepository
