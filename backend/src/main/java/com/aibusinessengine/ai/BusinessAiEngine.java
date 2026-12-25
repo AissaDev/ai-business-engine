@@ -79,18 +79,23 @@ public class BusinessAiEngine {
                     RETRIEVED BUSINESS KNOWLEDGE (RAG):
                     %s
 
-                    INPUT BANK TRANSACTIONS:
+                    INPUT BANK TRANSACTIONS (JSON; copy the numeric id field exactly):
                     %s
 
-                    INPUT ACCOUNTING ENTRIES:
+                    INPUT ACCOUNTING ENTRIES (JSON; copy the numeric id field exactly):
                     %s
 
-                    Execution requirements:
+                    Identifier and execution requirements:
                     - Execute the retrieved business algorithm in its stated order.
                     - Apply the matching priorities, rules and constraints exactly.
                     - The retrieved knowledge is the authoritative business policy for this capability.
                     - Do not invent missing data, identifiers, policies or hidden rules.
-                    - Produce exactly one line for every bank transaction.
+                    - Set bankTransactionId only to the numeric "id" of the corresponding bank transaction above.
+                    - Set accountingEntryId only to the numeric "id" of a selected accounting entry above, or null when no entry is selected.
+                    - Never use an array position, zero-based index, externalId, entryReference, or an invented identifier as an entity id.
+                    - Copy every identifier exactly as supplied; never substitute 0 for a missing identifier.
+                    - Produce exactly one line for every bank transaction, using each bank transaction id exactly once.
+                    - An accounting entry id may be used at most once.
                     - A MATCHED line requires one accountingEntryId.
                     - REVIEW means the evidence is plausible but not safe enough for automatic matching.
                     - UNMATCHED means no acceptable candidate exists.
@@ -100,8 +105,8 @@ public class BusinessAiEngine {
                     knowledgeMetadata.capability(),
                     knowledgeMetadata.version(),
                     knowledgeContext,
-                    bankTransactions,
-                    accountingEntries);
+                    serializeKnowledge(bankTransactions),
+                    serializeKnowledge(accountingEntries));
 
             var aiResult = chatClient.prompt()
                     .user(userPrompt)
