@@ -26,6 +26,11 @@ public class WebConfig implements WebMvcConfigurer {
     public EmbeddingModel defaultProfileEmbeddingModel() {
         return new EmbeddingModel() {
             @Override
+            public float[] embed(org.springframework.ai.document.Document document) {
+                throw new UnsupportedOperationException("Embeddings require the rag profile");
+            }
+
+            @Override
             public java.util.List<float[]> embed(java.util.List<String> texts) {
                 throw new UnsupportedOperationException("Embeddings require the rag profile");
             }
