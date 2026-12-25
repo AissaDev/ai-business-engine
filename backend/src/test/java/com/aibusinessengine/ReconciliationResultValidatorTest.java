@@ -22,7 +22,7 @@ class ReconciliationResultValidatorTest {
         var bank = new BankTransaction("BNK-1", LocalDate.of(2026, 10, 1), "TEST", new BigDecimal("10.00"), "EUR", false);
         setId(bank, 1L);
         var result = new AiReconciliationModelResult(
-                "exec-1", "build_bank_reconciliation", "1.0.0", "qwen3:8b", "ok", 0.9,
+                "ok", 0.9,
                 List.of(new ReconciliationLine(1L, null, ReconciliationStatus.UNMATCHED, 0.9, "No candidate")),
                 List.of());
 
@@ -34,7 +34,7 @@ class ReconciliationResultValidatorTest {
         var bank = new BankTransaction("BNK-1", LocalDate.of(2026, 10, 1), "TEST", new BigDecimal("10.00"), "EUR", false);
         setId(bank, 1L);
         var result = new AiReconciliationModelResult(
-                "exec-1", "build_bank_reconciliation", "1.0.0", "qwen3:8b", "ok", 0.9,
+                "ok", 0.9,
                 List.of(), List.of());
 
         assertThrows(IllegalStateException.class, () -> validator.validate(result, List.of(bank), List.of()));
