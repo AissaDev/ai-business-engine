@@ -28,3 +28,8 @@ The maintainers will acknowledge reports as soon as reasonably possible, investi
 ## Scope and safe testing
 
 Do not access, modify or exfiltrate data that does not belong to you. Do not disrupt services or test against systems without authorization. Use isolated local environments and synthetic data wherever possible.
+
+
+## Current safe-execution limitation
+
+The current prototype does not yet bind approval or write permissions to a trusted authenticated identity provider. Safe-execution write, approval and rejection operations are therefore disabled by default. Do not enable `SAFE_EXECUTION_WRITES_ENABLED` in any deployed environment until server-side authentication, role mapping, and authorization have been implemented and independently reviewed.
