@@ -18,7 +18,25 @@ def main() -> int:
     score = float(payload.get("score", 0.0))
     passed = int(payload.get("passedCases", 0))
     total = int(payload.get("totalCases", 0))
-    print(json.dumps({"score": score, "passed": passed, "total": total}, indent=2))
+    cases = payload.get("cases") or []
+    summary = {"score": score, "passed": passed, "total": total}
+    if cases:
+        summary["failedCases"] = [
+            {
+                "caseId": case.get("caseId"),
+                "bankExternalId": case.get("bankExternalId"),
+                "expectedStatus": case.get("expectedStatus"),
+                "actualStatus": case.get("actualStatus"),
+                "expectedAccountingReference": case.get("expectedAccountingReference"),
+                "actualAccountingReference": case.get("actualAccountingReference"),
+                "statusCorrect": case.get("statusCorrect"),
+                "matchCorrect": case.get("matchCorrect"),
+                "reason": case.get("reason"),
+            }
+            for case in cases
+            if not case.get("passed", False)
+        ]
+    print(json.dumps(summary, indent=2, ensure_ascii=False))
 
     if total == 0:
         print("AI evaluation returned zero cases", file=sys.stderr)
