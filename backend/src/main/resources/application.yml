@@ -16,6 +16,9 @@ spring:
     ollama:
       base-url: ${OLLAMA_BASE_URL:http://localhost:11434}
       chat:
+        # Structured business execution favors concise, machine-readable answers.
+        # Set OLLAMA_THINK=true only for capabilities that need extended reasoning.
+        think: ${OLLAMA_THINK:false}
         options:
           model: ${OLLAMA_MODEL:qwen3:8b}
           temperature: 0.0
