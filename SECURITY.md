@@ -32,4 +32,4 @@ Do not access, modify or exfiltrate data that does not belong to you. Do not dis
 
 ## Current safe-execution limitation
 
-The current prototype does not yet bind approval or write permissions to a trusted authenticated identity provider. Safe-execution write, approval and rejection operations are therefore disabled by default. Do not enable `SAFE_EXECUTION_WRITES_ENABLED` in any deployed environment until server-side authentication, role mapping, and authorization have been implemented and independently reviewed.
+The current prototype does not yet bind approval or write permissions to a trusted authenticated identity provider. Safe-execution write, approval and rejection operations are therefore disabled by default. Knowledge intake, review, publication and graph mutations are also disabled by default. Do not enable `SAFE_EXECUTION_WRITES_ENABLED` or `KNOWLEDGE_WRITES_ENABLED` in any deployed environment until server-side authentication, role mapping, and authorization have been implemented and independently reviewed.
