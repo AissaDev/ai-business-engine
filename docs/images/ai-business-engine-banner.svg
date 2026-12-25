@@ -38,5 +38,5 @@
   <rect x="162" y="286" width="150" height="60" rx="16" fill="#17344d" stroke="#4aa5a5" stroke-width="2"/>
   <text x="237" y="323" text-anchor="middle" fill="#d9fff9" font-family="Inter,Arial" font-size="18" font-weight="700">GOLDEN TESTS</text>
 </g>
-<text x="1500" y="485" text-anchor="end" fill="#83a6bb" font-family="Inter,Arial" font-size="15">OPEN SOURCE • AGPL-3.0-ONLY</text>
+<text x="1500" y="485" text-anchor="end" fill="#83a6bb" font-family="Inter,Arial" font-size="15">OPEN SOURCE • GPL-3.0-ONLY</text>
 </svg>
