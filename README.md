@@ -157,3 +157,9 @@ The next steps are to strengthen the generic capability lifecycle, expand golden
 This project is licensed under the **GNU General Public License v3.0 only (GPL-3.0-only)**. See [LICENSE](LICENSE).
 
 GPL-3.0 allows commercial use, modification and distribution subject to its copyleft conditions. In particular, distributions of the program or derivative works must provide corresponding source under GPL-3.0. Unlike AGPL-3.0, GPL-3.0 does not add a network-interaction source-offer requirement solely because users interact with a modified version over a network.
+
+## Project discovery
+
+AI Business Engine is an open-source AI-native business runtime for executing versioned business knowledge, business rules and workflows with local language models, retrieval-augmented generation (RAG), knowledge graphs, controlled execution and regression evaluation. It is designed for developers and software architects exploring AI-native enterprise software, governed business automation and reliable LLM-powered business applications.
+
+<!-- search-discovery-summary -->
