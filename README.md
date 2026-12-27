@@ -1,6 +1,12 @@
 # AI Business Engine — AI-Native Business Runtime V0.9
 
-This repository is the first executable slice of an AI-native business software architecture.
+**AI Business Engine** is an AI-native business execution platform that turns validated, versioned business knowledge into controlled and auditable operations. It combines a Spring Boot API, a React interface, retrieval-augmented generation (RAG), local language models, safe execution controls and automated reliability evaluation.
+
+The project explores a practical alternative to embedding every business rule in large procedural service layers: business algorithms, rules, exceptions and examples are managed as versioned knowledge, reviewed by experts and consumed by a governed AI runtime.
+
+**Core topics:** AI business automation, business knowledge management, local LLM, RAG, knowledge graph, safe AI execution, human approval, audit trail, evaluation and regression testing.
+
+*Résumé en français :* AI Business Engine est une plateforme d’exécution métier pilotée par l’IA. Elle transforme des règles et procédures validées en connaissances versionnées, puis les exploite avec un moteur IA gouverné, du RAG, des modèles locaux, des contrôles d’approbation humaine et une traçabilité des opérations.
 
 ## Engineering Agent Contract
 
