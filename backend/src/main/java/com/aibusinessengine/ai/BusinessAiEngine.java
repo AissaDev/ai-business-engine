@@ -7,12 +7,15 @@ import com.aibusinessengine.audit.AiExecutionLog;
 import com.aibusinessengine.audit.AiExecutionLogService;
 import com.aibusinessengine.domain.AccountingEntry;
 import com.aibusinessengine.domain.BankTransaction;
+import com.aibusinessengine.domain.ReconciliationLine;
+import com.aibusinessengine.domain.ReconciliationStatus;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -79,35 +82,47 @@ public class BusinessAiEngine {
                     RETRIEVED BUSINESS KNOWLEDGE (RAG):
                     %s
 
-                    INPUT BANK TRANSACTIONS:
+                    INPUT BANK TRANSACTIONS (JSON; copy the numeric id field exactly):
                     %s
 
-                    INPUT ACCOUNTING ENTRIES:
+                    INPUT ACCOUNTING ENTRIES (JSON; copy the numeric id field exactly):
                     %s
 
-                    Execution requirements:
+                    Identifier and execution requirements:
                     - Execute the retrieved business algorithm in its stated order.
                     - Apply the matching priorities, rules and constraints exactly.
                     - The retrieved knowledge is the authoritative business policy for this capability.
                     - Do not invent missing data, identifiers, policies or hidden rules.
-                    - Produce exactly one line for every bank transaction.
+                    - Set bankTransactionId only to the numeric "id" of the corresponding bank transaction above.
+                    - Set accountingEntryId only to the numeric "id" of a selected accounting entry above, or null when no entry is selected.
+                    - Never use an array position, zero-based index, externalId, entryReference, or an invented identifier as an entity id.
+                    - Copy every identifier exactly as supplied; never substitute 0 for a missing identifier.
+                    - Produce exactly one line for every bank transaction, using each bank transaction id exactly once.
+                    - An accounting entry id may be used at most once.
                     - A MATCHED line requires one accountingEntryId.
                     - REVIEW means the evidence is plausible but not safe enough for automatic matching.
                     - UNMATCHED means no acceptable candidate exists.
+                    - Amount equality and date proximity are candidate filters, never proof of a match.
+                    - MATCHED requires exactly one candidate plus a distinctive shared reference, identifier, or clearly compatible non-generic business label.
+                    - Generic words such as CLIENT, INCONNU, VIREMENT or OPERATION are not distinctive evidence by themselves.
+                    - A same-amount accounting entry with an unrelated or generic label must not be matched; choose UNMATCHED when no business evidence exists.
+                    - If several candidates remain plausible without a discriminating reference, choose REVIEW.
+                    - For REVIEW and UNMATCHED, accountingEntryId MUST be null.
                     - Confidence must be between 0 and 1 and reflect evidence strength.
                     - Explain each decision in one concise sentence.
                     """.formatted(
                     knowledgeMetadata.capability(),
                     knowledgeMetadata.version(),
                     knowledgeContext,
-                    bankTransactions,
-                    accountingEntries);
+                    serializeKnowledge(bankTransactions),
+                    serializeKnowledge(accountingEntries));
 
-            var aiResult = chatClient.prompt()
+            var rawAiResult = chatClient.prompt()
                     .user(userPrompt)
                     .call()
                     .entity(AiReconciliationModelResult.class, spec -> spec.validateSchema());
 
+            var aiResult = normalizeNonMatchedReferences(rawAiResult);
             resultValidator.validate(aiResult, bankTransactions, accountingEntries);
 
             var sources = knowledge.chunks().stream()
@@ -133,6 +148,28 @@ public class BusinessAiEngine {
             executionLogService.failed(execution, e);
             throw e;
         }
+    }
+
+    private AiReconciliationModelResult normalizeNonMatchedReferences(AiReconciliationModelResult result) {
+        if (result == null || result.lines() == null) {
+            return result;
+        }
+        boolean removedCandidateIds = result.lines().stream()
+                .anyMatch(line -> line != null
+                        && line.status() != ReconciliationStatus.MATCHED
+                        && line.accountingEntryId() != null);
+        var normalizedLines = result.lines().stream()
+                .map(line -> line != null
+                        && line.status() != ReconciliationStatus.MATCHED
+                        && line.accountingEntryId() != null
+                        ? new ReconciliationLine(line.bankTransactionId(), null, line.status(), line.confidence(), line.reason())
+                        : line)
+                .toList();
+        var warnings = new ArrayList<>(result.warnings() == null ? List.<String>of() : result.warnings());
+        if (removedCandidateIds) {
+            warnings.add("Accounting entry identifiers were removed from REVIEW/UNMATCHED decisions; these statuses do not establish a match.");
+        }
+        return new AiReconciliationModelResult(result.summary(), result.overallConfidence(), normalizedLines, warnings);
     }
 
     private String buildRetrievalQuery(List<BankTransaction> bankTransactions,

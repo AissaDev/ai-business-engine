@@ -98,3 +98,26 @@ Every meaningful AI execution must be traceable to at least:
 - prompt version when applicable;
 - model identifier;
 - evaluation dataset version when evaluation is involved.
+
+
+## Open-source collaboration
+
+Before opening a pull request:
+
+- Open or link an issue for non-trivial changes so the design can be discussed.
+- Keep the change focused and explain its motivation, design and trade-offs.
+- Add or update tests, golden evaluation cases and documentation where relevant.
+- Never include secrets, production data, private customer information or proprietary material.
+- Confirm that code and assets you contribute may legally be distributed under this repository's GPL-3.0-only license.
+- Identify third-party code, datasets, models and assets, including their licenses and attribution requirements.
+
+## Pull request checklist
+
+- [ ] The change follows the existing architecture and coding conventions.
+- [ ] Tests and relevant quality checks pass locally.
+- [ ] Business knowledge changes include provenance and appropriate evaluation coverage.
+- [ ] Security-sensitive changes include threat and permission considerations.
+- [ ] Documentation is updated.
+- [ ] The PR explains known limitations and migration impacts.
+
+Please read [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) and [SECURITY.md](SECURITY.md) before contributing.
