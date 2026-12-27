@@ -296,3 +296,9 @@ build_bank_reconciliation
 ```
 
 Future capabilities can add their own adapter without changing the evaluation controller or runtime.
+
+## Project discovery
+
+AI Business Engine is an experimental, open-source AI-native business software runtime for executing versioned business knowledge with local large language models (LLMs). It explores governed business automation through structured knowledge intake, retrieval-augmented generation (RAG), a versioned knowledge graph, controlled safe execution and regression evaluation. The project is relevant to developers researching AI business process automation, enterprise AI architecture, local LLM applications, knowledge engineering and auditable AI decision workflows. Review the implemented modules and tests for the current scope; roadmap items are not production-readiness claims.
+
+<!-- search-discovery-summary -->
