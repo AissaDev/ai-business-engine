@@ -296,3 +296,8 @@ build_bank_reconciliation
 ```
 
 Future capabilities can add their own adapter without changing the evaluation controller or runtime.
+
+
+## License
+
+This project is distributed under the [MIT + NO CLAUDE License (MITNC-1.0)](LICENSE). This is a source-available custom license, not an OSI-approved open-source license. Third-party components remain under their respective licenses.
