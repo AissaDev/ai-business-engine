@@ -1,4 +1,17 @@
+# Public content is available to search and answer engines.
 User-agent: *
 Allow: /
 
-# Add a Sitemap directive after the production website's canonical URL is configured.
+# ChatGPT Search discovery (separate from model-training crawling).
+User-agent: OAI-SearchBot
+Allow: /
+
+# Perplexity search discovery.
+User-agent: PerplexityBot
+Allow: /
+
+# Google Search and Gemini discovery use Googlebot.
+User-agent: Googlebot
+Allow: /
+
+# No Sitemap directive yet: the canonical production hostname is not configured.
