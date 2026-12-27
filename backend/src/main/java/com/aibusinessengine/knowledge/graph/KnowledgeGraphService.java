@@ -116,7 +116,7 @@ public class KnowledgeGraphService {
         while (!queue.isEmpty()) {
             var current = queue.removeFirst();
             if (current.depth() >= depthLimit) continue;
-            for (var edge : edgeRepository.findByFromNodeOrToNode(current.nodeId(), current.nodeId())) {
+            for (var edge : edgeRepository.findByFromNodeIdOrToNodeId(current.nodeId(), current.nodeId())) {
                 long nextId = edge.getFromNodeId().equals(current.nodeId()) ? edge.getToNodeId() : edge.getFromNodeId();
                 int nextDepth = current.depth() + 1;
                 if (visited.containsKey(nextId) && visited.get(nextId) <= nextDepth) continue;
