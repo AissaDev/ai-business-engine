@@ -40,6 +40,9 @@ public class ReconciliationResultValidator {
             if (line.confidence() < 0 || line.confidence() > 1) {
                 throw new IllegalStateException("AI line confidence must be between 0 and 1");
             }
+            if (line.status() != ReconciliationStatus.MATCHED && line.accountingEntryId() != null) {
+                throw new IllegalStateException("REVIEW and UNMATCHED lines must not contain an accounting entry id");
+            }
             if (line.status() == ReconciliationStatus.MATCHED && line.accountingEntryId() == null) {
                 throw new IllegalStateException("MATCHED line must have an accounting entry id");
             }
