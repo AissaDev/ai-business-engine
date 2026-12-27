@@ -38,7 +38,7 @@ export function KnowledgeGraphPage() {
     setLoading(true)
     setError('')
     try {
-      const next = await getKnowledgeGraph(capability)
+      const next: Graph = await getKnowledgeGraph(capability)
       setGraph(next)
       if (next.nodes.length && !next.nodes.some(node => node.nodeKey === selectedNode)) setSelectedNode(next.nodes[0].nodeKey)
       if (!next.nodes.length) setSelectedNode('')
@@ -54,7 +54,7 @@ export function KnowledgeGraphPage() {
     setLoading(true)
     setError('')
     try {
-      setImpact(await getKnowledgeImpact(selectedNode, 4))
+      setImpact(await getKnowledgeImpact(selectedNode, 4) as Impact)
     } catch (e) {
       setError(String(e))
     } finally {
