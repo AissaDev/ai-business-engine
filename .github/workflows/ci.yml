@@ -39,7 +39,7 @@ jobs:
           test -f CODEOWNERS
 
   backend-test:
-    name: backend-test
+    name: Java 21 build and tests
     runs-on: ubuntu-latest
     needs: policy-check
     steps:
