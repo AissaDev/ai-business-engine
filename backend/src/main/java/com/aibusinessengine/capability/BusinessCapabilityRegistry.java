@@ -51,7 +51,7 @@ public class BusinessCapabilityRegistry {
                 handlers);
 
         definitions.keySet().stream()
-                .filter(capability -> !handlers.containsKey(capability))
+                .filter(capability -> !this.handlers.containsKey(capability))
                 .findFirst()
                 .ifPresent(capability -> {
                     throw new IllegalStateException("No handler registered for capability: " + capability);
