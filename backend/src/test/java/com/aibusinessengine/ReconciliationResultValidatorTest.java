@@ -40,6 +40,31 @@ class ReconciliationResultValidatorTest {
         assertThrows(IllegalStateException.class, () -> validator.validate(result, List.of(bank), List.of()));
     }
 
+    @Test
+    void rejectsAccountingEntryIdForReviewDecision() {
+        var bank = new BankTransaction("BNK-1", LocalDate.of(2026, 10, 1), "TEST", new BigDecimal("10.00"), "EUR", false);
+        setId(bank, 1L);
+        var accounting = new com.aibusinessengine.domain.AccountingEntry(
+                "ACC-1", LocalDate.of(2026, 10, 1), "411", "TEST", new BigDecimal("10.00"), "EUR", false);
+        setAccountingId(accounting, 2L);
+        var result = new AiReconciliationModelResult(
+                "review", 0.5,
+                List.of(new ReconciliationLine(1L, 2L, ReconciliationStatus.REVIEW, 0.5, "Ambiguous")),
+                List.of());
+
+        assertThrows(IllegalStateException.class, () -> validator.validate(result, List.of(bank), List.of(accounting)));
+    }
+
+    private static void setAccountingId(com.aibusinessengine.domain.AccountingEntry entity, long id) {
+        try {
+            var field = com.aibusinessengine.domain.AccountingEntry.class.getDeclaredField("id");
+            field.setAccessible(true);
+            field.set(entity, id);
+        } catch (ReflectiveOperationException e) {
+            throw new AssertionError(e);
+        }
+    }
+
     private static void setId(BankTransaction entity, long id) {
         try {
             var field = BankTransaction.class.getDeclaredField("id");
