@@ -8,6 +8,10 @@
     "Comparer d'abord les identifiants ou références explicitement compatibles.",
     "Puis comparer le montant exact et la compatibilité des libellés ou références.",
     "Puis autoriser une tolérance de date maximale de 3 jours lorsque le montant et le contexte métier sont compatibles.",
+    "A strict amount or date match is only a candidate filter, never sufficient evidence for MATCHED.",
+    "A MATCHED decision requires exactly one candidate and at least one distinctive shared reference, identifier or semantically compatible non-generic business label.",
+    "A generic or unknown label is not evidence of business compatibility; if no distinctive evidence exists, choose UNMATCHED, or REVIEW when multiple candidates remain plausible.",
+    "For REVIEW and UNMATCHED decisions, accountingEntryId must be null.",
     "Pour chaque mouvement bancaire, constituer les candidats admissibles avant de prendre une décision.",
     "Si un seul candidat présente une preuve suffisamment forte, classer MATCHED.",
     "Si plusieurs candidats sont plausibles ou si une information clé manque, classer REVIEW.",
@@ -18,6 +22,7 @@
   "matchingPriority": [
     "Référence ou identifiant explicite compatible.",
     "Montant exact + libellé ou référence compatible.",
+    "A date tolerance may be applied only after business-label or reference compatibility has been established; date proximity alone never creates a match.",
     "Montant exact + date dans la tolérance.",
     "Compatibilité sémantique du libellé + montant + date.",
     "Ne jamais utiliser uniquement le montant lorsque plusieurs candidats ont le même montant."
@@ -35,7 +40,8 @@
     "Ne jamais modifier les montants ou dates d'entrée.",
     "Ne jamais créer une correspondance uniquement parce que deux montants sont identiques si plusieurs candidats existent.",
     "Conserver les identifiants source dans la réponse.",
-    "La confiance doit être comprise entre 0 et 1."
+    "La confiance doit être comprise entre 0 et 1.",
+    "For REVIEW and UNMATCHED, accountingEntryId must be null."
   ],
   "examples": [
     {
@@ -61,6 +67,18 @@
       "input": "Banque: débit 37.20 EUR sans candidat compatible dans le périmètre.",
       "expectedDecision": "UNMATCHED",
       "rationale": "Aucune preuve suffisante de correspondance."
+    },
+    {
+      "name": "Montant identique sans contexte métier",
+      "input": "Banque: BNK-1008, débit frais inconnu de -37.20 EUR le 2026-10-01. Comptabilité: ACC-9006, opération sans rapprochement direct de -37.20 EUR à la même date. Les libellés ne partagent aucune référence ni contexte métier distinctif.",
+      "expectedDecision": "UNMATCHED",
+      "rationale": "Le montant et la date identiques ne suffisent pas ; le libellé comptable générique ne prouve aucune compatibilité."
+    },
+    {
+      "name": "Plusieurs candidats sans référence discriminante",
+      "input": "Banque: BNK-1007, virement entrant client inconnu de 2200 EUR. Comptabilité: ACC-9008 virement client X de 2200 EUR et ACC-9009 virement client Y de 2200 EUR, même date, sans référence discriminante.",
+      "expectedDecision": "REVIEW",
+      "rationale": "Deux candidats de même montant restent plausibles et aucun identifiant ne permet de choisir ; aucun accountingEntryId ne doit être renvoyé."
     }
   ],
   "expertGuidance": [
@@ -70,6 +88,7 @@
   ],
   "exceptions": [
     "Si plusieurs candidats présentent le même niveau de preuve sans identifiant discriminant, classer REVIEW plutôt que choisir arbitrairement.",
-    "Si une référence existe mais entre en conflit avec le montant ou la devise, la référence seule ne suffit pas pour classer MATCHED."
+    "Si une référence existe mais entre en conflit avec le montant ou la devise, la référence seule ne suffit pas pour classer MATCHED.",
+    "Un montant exact et une date identique ne compensent jamais l'absence de compatibilité du libellé, d'une référence ou d'un identifiant distinctif."
   ]
 }
