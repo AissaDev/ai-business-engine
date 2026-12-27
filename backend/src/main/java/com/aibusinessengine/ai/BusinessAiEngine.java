@@ -7,12 +7,15 @@ import com.aibusinessengine.audit.AiExecutionLog;
 import com.aibusinessengine.audit.AiExecutionLogService;
 import com.aibusinessengine.domain.AccountingEntry;
 import com.aibusinessengine.domain.BankTransaction;
+import com.aibusinessengine.domain.ReconciliationLine;
+import com.aibusinessengine.domain.ReconciliationStatus;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -114,11 +117,12 @@ public class BusinessAiEngine {
                     serializeKnowledge(bankTransactions),
                     serializeKnowledge(accountingEntries));
 
-            var aiResult = chatClient.prompt()
+            var rawAiResult = chatClient.prompt()
                     .user(userPrompt)
                     .call()
                     .entity(AiReconciliationModelResult.class, spec -> spec.validateSchema());
 
+            var aiResult = normalizeNonMatchedReferences(rawAiResult);
             resultValidator.validate(aiResult, bankTransactions, accountingEntries);
 
             var sources = knowledge.chunks().stream()
@@ -144,6 +148,28 @@ public class BusinessAiEngine {
             executionLogService.failed(execution, e);
             throw e;
         }
+    }
+
+    private AiReconciliationModelResult normalizeNonMatchedReferences(AiReconciliationModelResult result) {
+        if (result == null || result.lines() == null) {
+            return result;
+        }
+        boolean removedCandidateIds = result.lines().stream()
+                .anyMatch(line -> line != null
+                        && line.status() != ReconciliationStatus.MATCHED
+                        && line.accountingEntryId() != null);
+        var normalizedLines = result.lines().stream()
+                .map(line -> line != null
+                        && line.status() != ReconciliationStatus.MATCHED
+                        && line.accountingEntryId() != null
+                        ? new ReconciliationLine(line.bankTransactionId(), null, line.status(), line.confidence(), line.reason())
+                        : line)
+                .toList();
+        var warnings = new ArrayList<>(result.warnings() == null ? List.<String>of() : result.warnings());
+        if (removedCandidateIds) {
+            warnings.add("Accounting entry identifiers were removed from REVIEW/UNMATCHED decisions; these statuses do not establish a match.");
+        }
+        return new AiReconciliationModelResult(result.summary(), result.overallConfidence(), normalizedLines, warnings);
     }
 
     private String buildRetrievalQuery(List<BankTransaction> bankTransactions,
