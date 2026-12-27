@@ -58,7 +58,10 @@ public class EvaluationEngine {
             savedRun.finish("ERROR", 0, descriptor.caseCount(), 0, 0, 0, 0,
                     objectMapper.createObjectNode().put("error", e.getMessage()).toString());
             runRepository.save(savedRun);
-            throw e;
+            if (e instanceof RuntimeException runtimeException) {
+                throw runtimeException;
+            }
+            throw new IllegalStateException("Evaluation run failed", e);
         }
     }
 
