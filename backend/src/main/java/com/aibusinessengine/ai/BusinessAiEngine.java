@@ -99,6 +99,12 @@ public class BusinessAiEngine {
                     - A MATCHED line requires one accountingEntryId.
                     - REVIEW means the evidence is plausible but not safe enough for automatic matching.
                     - UNMATCHED means no acceptable candidate exists.
+                    - Amount equality and date proximity are candidate filters, never proof of a match.
+                    - MATCHED requires exactly one candidate plus a distinctive shared reference, identifier, or clearly compatible non-generic business label.
+                    - Generic words such as CLIENT, INCONNU, VIREMENT or OPERATION are not distinctive evidence by themselves.
+                    - A same-amount accounting entry with an unrelated or generic label must not be matched; choose UNMATCHED when no business evidence exists.
+                    - If several candidates remain plausible without a discriminating reference, choose REVIEW.
+                    - For REVIEW and UNMATCHED, accountingEntryId MUST be null.
                     - Confidence must be between 0 and 1 and reflect evidence strength.
                     - Explain each decision in one concise sentence.
                     """.formatted(
