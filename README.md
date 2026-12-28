@@ -296,3 +296,9 @@ build_bank_reconciliation
 ```
 
 Future capabilities can add their own adapter without changing the evaluation controller or runtime.
+
+## Project discovery
+
+AI Business Engine is an AI-native business software runtime built with Java, Spring Boot and React. It explores how versioned business knowledge, pluggable capabilities, retrieval-augmented generation (RAG), local language models and structured evaluation can work together to execute business workflows with traceability. The project includes a knowledge lifecycle, capability routing, API-based execution and evaluation tooling. It is an experimental engineering platform, not a ready-made ERP or autonomous production system; review the implementation status, tests and deployment requirements before use.
+
+<!-- search-discovery-summary -->
